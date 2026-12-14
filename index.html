@@ -59,7 +59,7 @@
         right: 92px;
         bottom: 82px;
         font-family: var(--font-mono);
-        font-size: 20px;
+        font-size: 28px;
         letter-spacing: 0.28em;
         color: var(--muted);
       }
@@ -110,13 +110,13 @@
       }
       .card-date {
         font-family: var(--font-mono);
-        font-size: 21px;
+        font-size: 28px;
         letter-spacing: 0.08em;
         color: var(--muted);
       }
       .section-label {
         font-family: var(--font-mono);
-        font-size: 25px;
+        font-size: 28px;
         letter-spacing: 0.32em;
         color: var(--muted);
       }
@@ -306,7 +306,7 @@
               <circle cx="15" cy="15" r="10" stroke="#8A8175" stroke-width="3" />
               <line x1="23" y1="23" x2="32" y2="32" stroke="#8A8175" stroke-width="3" stroke-linecap="round" />
             </svg>
-            <div style="overflow: hidden; width: 240px; height: 60px">
+            <div style="overflow: hidden; width: 320px; height: 60px">
               <div id="s4-typed" style="font-size: 48px; color: var(--ink); white-space: nowrap">纸上笔记</div>
             </div>
             <div id="s4-caret" style="width: 3px; height: 52px; background: var(--accent)"></div>
@@ -378,7 +378,7 @@
               top: 730px;
               text-align: center;
               font-family: var(--font-mono);
-              font-size: 24px;
+              font-size: 28px;
               letter-spacing: 0.3em;
               color: var(--muted);
             "
@@ -401,8 +401,8 @@
       );
       tl.fromTo(
         "#s1-title",
-        { yPercent: 115 },
-        { yPercent: 0, duration: 0.95, ease: "power4.out" },
+        { clipPath: "inset(100% 0 0 0)" },
+        { clipPath: "inset(0% 0 0 0)", duration: 0.95, ease: "power4.out" },
         0.35,
       );
       tl.fromTo(
