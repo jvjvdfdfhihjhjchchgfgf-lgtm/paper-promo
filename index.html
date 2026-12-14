@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f6f1e7;
+        --surface: #fffdf7;
+        --ink: #1e1a15;
+        --muted: #8a8175;
+        --accent: #b0432b;
+        --line: #e3daca;
+        --font-cjk: "Noto Sans JP", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-cjk);
+        color: var(--ink);
+        background: var(--paper);
+      }
+      #grain {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(30, 26, 21, 0.014) 0 1px,
+          transparent 1px 4px
+        );
+      }
+      #frame {
+        position: absolute;
+        inset: 40px;
+        border: 1.5px solid var(--line);
+      }
+      #frame-inner {
+        position: absolute;
+        inset: 54px;
+        border: 0.5px solid rgba(227, 218, 202, 0.6);
+      }
+      #corner-note {
+        position: absolute;
+        right: 92px;
+        bottom: 82px;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        letter-spacing: 0.28em;
+        color: var(--muted);
+      }
+      .scene-inner {
+        position: absolute;
+        inset: 0;
+      }
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 29px;
+        letter-spacing: 0.44em;
+        color: var(--muted);
+        text-align: center;
+      }
+      .display {
+        font-size: 210px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0.05em;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .seal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 900;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(176, 67, 43, 0.22);
+      }
+      .card {
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 26px;
+        box-shadow: 0 18px 44px rgba(30, 26, 21, 0.07);
+      }
+      .card-title {
+        font-size: 44px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .card-body {
+        font-size: 31px;
+        line-height: 1.68;
+        color: var(--muted);
+      }
+      .card-date {
+        font-family: var(--font-mono);
+        font-size: 21px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 25px;
+        letter-spacing: 0.32em;
+        color: var(--muted);
+      }
+      .highlight {
+        color: var(--accent);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="grain"></div>
+      <div id="frame"></div>
+      <div id="frame-inner"></div>
+      <div id="corner-note">OFFLINE · ANDROID · ROOM</div>
+
+      <!-- 场景 1：片名 -->
+      <div id="s1" class="clip" data-start="0" data-duration="4" data-track-index="0">
+        <div id="s1-inner" class="scene-inner">
+          <div id="s1-kicker" class="kicker" style="position: absolute; left: 0; right: 0; top: 268px">
+            PAPER · NOTES
+          </div>
+          <div
+            id="s1-mask"
+            style="position: absolute; left: 0; right: 0; top: 340px; height: 240px; overflow: hidden"
+          >
+            <div id="s1-title" class="display">纸上笔记</div>
+          </div>
+          <div
+            id="s1-sub"
+            style="
+              position: absolute;
+              left: 0;
+              right: 0;
+              top: 640px;
+              text-align: center;
+              font-size: 44px;
+              letter-spacing: 0.18em;
+              color: var(--muted);
+            "
+          >
+            纸墨之间，落字成文。
+          </div>
+          <div id="s1-seal" class="seal" style="position: absolute; left: 1270px; top: 380px; width: 128px; height: 128px; font-size: 74px">
+            纸
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景 2：笔记卡片 -->
+      <div id="s2" class="clip" data-start="4" data-duration="4" data-track-index="0">
+        <div id="s2-inner" class="scene-inner">
+          <div
+            id="s2-label"
+            class="section-label"
+            style="position: absolute; left: 160px; top: 190px"
+          >
+            最近笔记
+          </div>
+          <div
+            id="s2-card1"
+            class="card"
+            style="position: absolute; left: 160px; top: 300px; width: 520px; height: 330px; padding: 36px 40px; display: flex; flex-direction: column"
+          >
+            <div class="card-title">给纸墨排版定稿</div>
+            <div class="card-body" style="margin-top: 18px">
+              朱砂只用在印章和强调上，正文永远是墨色。
+            </div>
+            <div class="card-date" style="margin-top: auto">12 月 13 日</div>
+          </div>
+          <div
+            id="s2-card2"
+            class="card"
+            style="position: absolute; left: 700px; top: 300px; width: 520px; height: 330px; padding: 36px 40px; display: flex; flex-direction: column"
+          >
+            <div class="card-title">周四读书会提纲</div>
+            <div class="card-body" style="margin-top: 18px">
+              《如何阅读一本书》检视阅读四问，速写练习 15 分钟。
+            </div>
+            <div class="card-date" style="margin-top: auto">12 月 12 日</div>
+          </div>
+          <div
+            id="s2-card3"
+            class="card"
+            style="position: absolute; left: 1240px; top: 300px; width: 520px; height: 330px; padding: 36px 40px; display: flex; flex-direction: column"
+          >
+            <div class="card-title">采购清单</div>
+            <div class="card-body" style="margin-top: 18px">
+              宣纸一刀、毛边纸两刀、朱砂印泥、狼毫小楷。
+            </div>
+            <div class="card-date" style="margin-top: auto">12 月 11 日</div>
+          </div>
+          <div
+            id="s2-caption"
+            style="position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-size: 32px; color: var(--muted)"
+          >
+            全部存在本机，断网也能写。
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景 3：置顶与归档 -->
+      <div id="s3" class="clip" data-start="8" data-duration="3" data-track-index="0">
+        <div id="s3-inner" class="scene-inner">
+          <div
+            id="s3-card"
+            class="card"
+            style="position: absolute; left: 420px; top: 250px; width: 1080px; height: 520px; padding: 60px 72px; display: flex; flex-direction: column"
+          >
+            <div style="font-size: 62px; font-weight: 700">给纸墨排版定稿</div>
+            <div style="font-size: 34px; line-height: 1.8; color: var(--muted); margin-top: 26px">
+              朱砂只用在印章和强调上，正文永远是墨色。<br />
+              标题用衬线，正文用无衬线，行高 1.7。
+            </div>
+            <div class="card-date" style="margin-top: auto">2026 年 12 月 13 日 · 已保存</div>
+          </div>
+          <div
+            id="s3-stamp"
+            class="seal"
+            style="
+              position: absolute;
+              right: 320px;
+              top: 200px;
+              width: 200px;
+              height: 200px;
+              font-size: 58px;
+              letter-spacing: 0.1em;
+              border-radius: 22px;
+            "
+          >
+            置顶
+          </div>
+          <div
+            id="s3-chip"
+            style="
+              position: absolute;
+              left: 1300px;
+              top: 820px;
+              display: flex;
+              align-items: center;
+              gap: 14px;
+              padding: 16px 28px;
+              border: 1.5px solid var(--line);
+              border-radius: 999px;
+              background: var(--surface);
+            "
+          >
+            <svg width="27" height="27" viewBox="0 0 28 28" fill="none">
+              <rect x="3" y="9.5" width="22" height="15" rx="2" stroke="#B0432B" stroke-width="2.4" />
+              <path d="M8.5 9.5V5.5h11v4" stroke="#B0432B" stroke-width="2.4" />
+              <path d="M3 16h22" stroke="#B0432B" stroke-width="2.4" />
+            </svg>
+            <span style="font-size: 30px; color: var(--ink)">归档</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景 4：搜索 -->
+      <div id="s4" class="clip" data-start="11" data-duration="2.2" data-track-index="0">
+        <div id="s4-inner" class="scene-inner">
+          <div
+            id="s4-pill"
+            style="
+              position: absolute;
+              left: 440px;
+              top: 300px;
+              width: 1040px;
+              height: 104px;
+              display: flex;
+              align-items: center;
+              gap: 24px;
+              padding: 0 40px;
+              background: var(--surface);
+              border: 1.5px solid var(--line);
+              border-radius: 999px;
+              box-shadow: 0 14px 36px rgba(30, 26, 21, 0.06);
+            "
+          >
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <circle cx="15" cy="15" r="10" stroke="#8A8175" stroke-width="3" />
+              <line x1="23" y1="23" x2="32" y2="32" stroke="#8A8175" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div style="overflow: hidden; width: 240px; height: 60px">
+              <div id="s4-typed" style="font-size: 48px; color: var(--ink); white-space: nowrap">纸上笔记</div>
+            </div>
+            <div id="s4-caret" style="width: 3px; height: 52px; background: var(--accent)"></div>
+          </div>
+          <div
+            id="s4-row1"
+            class="card"
+            style="position: absolute; left: 440px; top: 470px; width: 1040px; height: 140px; padding: 26px 40px"
+          >
+            <div style="font-size: 38px; font-weight: 700"><span class="highlight">纸</span>上笔记</div>
+            <div style="font-size: 26px; color: var(--muted); margin-top: 8px">
+              纸墨之间，落字成文。
+            </div>
+          </div>
+          <div
+            id="s4-row2"
+            class="card"
+            style="position: absolute; left: 440px; top: 640px; width: 1040px; height: 140px; padding: 26px 40px"
+          >
+            <div style="font-size: 38px; font-weight: 700">采购清单</div>
+            <div style="font-size: 26px; color: var(--muted); margin-top: 8px">
+              宣<span class="highlight">纸</span>一刀、毛边<span class="highlight">纸</span>两刀。
+            </div>
+          </div>
+          <div
+            id="s4-count"
+            class="section-label"
+            style="position: absolute; right: 440px; top: 800px"
+          >
+            2 个结果
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景 5：落印 -->
+      <div id="s5" class="clip" data-start="13.2" data-duration="1.8" data-track-index="0">
+        <div id="s5-inner" class="scene-inner">
+          <div
+            id="s5-ring"
+            style="
+              position: absolute;
+              left: 860px;
+              top: 330px;
+              width: 200px;
+              height: 200px;
+              border: 3px solid var(--accent);
+              border-radius: 40px;
+            "
+          ></div>
+          <div
+            id="s5-seal"
+            class="seal"
+            style="position: absolute; left: 860px; top: 330px; width: 200px; height: 200px; font-size: 118px; border-radius: 34px"
+          >
+            纸
+          </div>
+          <div
+            id="s5-tagline"
+            style="position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-size: 58px; letter-spacing: 0.12em"
+          >
+            落字成文 · 离线即存
+          </div>
+          <div
+            id="s5-version"
+            style="
+              position: absolute;
+              left: 0;
+              right: 0;
+              top: 730px;
+              text-align: center;
+              font-family: var(--font-mono);
+              font-size: 24px;
+              letter-spacing: 0.3em;
+              color: var(--muted);
+            "
+          >
+            纸上笔记 v0.4.0
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- 场景 1：片名 0–4s ----
+      tl.fromTo(
+        "#s1-kicker",
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+        0.15,
+      );
+      tl.fromTo(
+        "#s1-title",
+        { yPercent: 115 },
+        { yPercent: 0, duration: 0.95, ease: "power4.out" },
+        0.35,
+      );
+      tl.fromTo(
+        "#s1-sub",
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+        1.15,
+      );
+      tl.fromTo(
+        "#s1-seal",
+        { opacity: 0, scale: 0.35, rotation: 14 },
+        { opacity: 1, scale: 1, rotation: -7, duration: 0.6, ease: "back.out(2.2)" },
+        1.55,
+      );
+      tl.fromTo(
+        "#s1-inner",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.38, ease: "power2.in" },
+        3.52,
+      );
+
+      // ---- 场景 2：卡片 4–8s ----
+      tl.fromTo(
+        "#s2-label",
+        { opacity: 0, x: -24 },
+        { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+        4.15,
+      );
+      ["#s2-card1", "#s2-card2", "#s2-card3"].forEach((sel, i) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 90, rotation: i % 2 === 0 ? -2.5 : 2.5 },
+          { opacity: 1, y: 0, rotation: 0, duration: 0.7, ease: "power3.out" },
+          4.3 + i * 0.18,
+        );
+      });
+      tl.fromTo(
+        "#s2-caption",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, ease: "power2.out" },
+        5.6,
+      );
+      tl.fromTo(
+        "#s2-inner",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.38, ease: "power2.in" },
+        7.52,
+      );
+
+      // ---- 场景 3：置顶/归档 8–11s ----
+      tl.fromTo(
+        "#s3-card",
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" },
+        8.1,
+      );
+      tl.fromTo(
+        "#s3-stamp",
+        { opacity: 0, scale: 1.9, rotation: -8 },
+        { opacity: 1, scale: 1, rotation: -8, duration: 0.45, ease: "power4.out" },
+        8.45,
+      );
+      tl.fromTo(
+        "#s3-chip",
+        { opacity: 0, x: 50 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+        8.95,
+      );
+      tl.fromTo(
+        "#s3-inner",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.38, ease: "power2.in" },
+        10.52,
+      );
+
+      // ---- 场景 4：搜索 11–13.2s ----
+      tl.fromTo(
+        "#s4-pill",
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" },
+        11.15,
+      );
+      tl.fromTo(
+        "#s4-typed",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "steps(4)" },
+        11.4,
+      );
+      tl.fromTo(
+        "#s4-caret",
+        { opacity: 1 },
+        { opacity: 0.15, duration: 0.24, repeat: 3, yoyo: true, ease: "none" },
+        11.4,
+      );
+      tl.fromTo(
+        "#s4-row1",
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        11.95,
+      );
+      tl.fromTo(
+        "#s4-row2",
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        12.12,
+      );
+      tl.fromTo(
+        "#s4-count",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4 },
+        12.3,
+      );
+      tl.fromTo(
+        "#s4-inner",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.3, ease: "power2.in" },
+        12.82,
+      );
+
+      // ---- 场景 5：落印 13.2–15s ----
+      tl.fromTo(
+        "#s5-ring",
+        { opacity: 0.55, scale: 0.7 },
+        { opacity: 0, scale: 1.55, duration: 0.9, ease: "power2.out" },
+        13.3,
+      );
+      tl.fromTo(
+        "#s5-seal",
+        { opacity: 0, scale: 2.1, rotation: 10 },
+        { opacity: 1, scale: 1, rotation: -8, duration: 0.5, ease: "power4.in" },
+        13.3,
+      );
+      tl.fromTo(
+        "#s5-tagline",
+        { opacity: 0, y: 34 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+        13.62,
+      );
+      tl.fromTo(
+        "#s5-version",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5 },
+        13.9,
+      );
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

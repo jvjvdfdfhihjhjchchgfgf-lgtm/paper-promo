@@ -1,0 +1,55 @@
+name: render-video
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Ensure Chrome
+        run: npx --yes hyperframes@0.10.43 browser ensure
+
+      - name: Check composition
+        run: npx --yes hyperframes@0.10.43 check --json
+
+      - name: Render 1080p MP4
+        run: npx --yes hyperframes@0.10.43 render -o renders/paper-promo.mp4 --quality delivery
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v7
+        with:
+          name: paper-promo-mp4
+          path: renders/*.mp4
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: renders/*.mp4
+          generate_release_notes: true
