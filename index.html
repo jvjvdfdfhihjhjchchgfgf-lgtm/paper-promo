@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="assets/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Paper CJK";
+        src: url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: block;
+      }
       :root {
         --paper: #f6f1e7;
         --surface: #fffdf7;
@@ -12,7 +18,7 @@
         --muted: #6e665c;
         --accent: #b0432b;
         --line: #e3daca;
-        --font-cjk: "Noto Sans JP", sans-serif;
+        --font-cjk: "Paper CJK", "Noto Sans JP", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
       }
       * {
@@ -549,6 +555,12 @@
       );
 
       window.__timelines["main"] = tl;
+
+      // 浏览器预览模式：?play=1 时循环播放；渲染时不带参数，时间轴保持暂停。
+      if (new URLSearchParams(location.search).has("play")) {
+        tl.onComplete(() => tl.restart());
+        tl.play();
+      }
     </script>
   </body>
 </html>
