@@ -556,8 +556,10 @@
 
       window.__timelines["main"] = tl;
 
-      // 浏览器预览模式：?play=1 时循环播放；渲染时不带参数，时间轴保持暂停。
-      if (new URLSearchParams(location.search).has("play")) {
+      // 浏览器预览自动循环播放；无头渲染环境保持暂停，逐帧 seek。
+      const headless =
+        /HeadlessChrome/.test(navigator.userAgent) || navigator.webdriver === true;
+      if (!headless) {
         tl.onComplete(() => tl.restart());
         tl.play();
       }
