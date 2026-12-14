@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>纸上笔记 · 预览</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #14110d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #stage {
+        width: min(100vw, 177.78vh);
+        height: min(56.25vw, 100vh);
+        border: 0;
+        background: #f6f1e7;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="stage" src="index.html" title="纸上笔记 15 秒介绍动画"></iframe>
+    <script>
+      // 预览页：加载合成后循环播放，不影响 index.html 的渲染行为。
+      const frame = document.getElementById("stage");
+      frame.addEventListener("load", () => {
+        const win = frame.contentWindow;
+        const tl = win && win.__timelines && win.__timelines["main"];
+        if (tl) {
+          tl.onComplete(() => tl.restart());
+          tl.play();
+        }
+      });
+    </script>
+  </body>
+</html>
